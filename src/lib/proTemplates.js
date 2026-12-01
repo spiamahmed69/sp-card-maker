@@ -18,6 +18,8 @@ export const PRO_TEMPLATES = [
   { id: 8, slug: 'premium-magazine', name: 'প্রিমিয়াম ম্যাগাজিন', desc: 'ম্যাগাজিন মাস্টহেড, ছবির উপর শিরোনামের স্ট্রিপ।', tag: 'ম্যাগাজিন' },
   { id: 9, slug: 'sports', name: 'স্পোর্টস', desc: 'গাঢ় সবুজ, কোণাকুনি হলুদ অ্যাকসেন্ট, বড় শিরোনাম।', tag: 'স্পোর্টস' },
   { id: 10, slug: 'international', name: 'আন্তর্জাতিক', desc: 'নেভি ব্লু, সোনালি ফ্রেম, মার্জিত সেরিফ শিরোনাম।', tag: 'আন্তর্জাতিক' },
+  { id: 11, slug: 'center-badge', name: 'কেন্দ্রীয় ব্যাজ', desc: 'পুরো ছবির উপর নিচে কালো ছায়া, মাঝখানে ব্যাজ ও সাদা শিরোনাম।', tag: 'কেন্দ্রীয়' },
+  { id: 12, slug: 'red-shadow', name: 'লাল ছায়া', desc: 'নিচ থেকে ওঠা লালচে ছায়া, মাঝখানে সাদা শিরোনাম।', tag: 'লাল' },
 ]
 
 export const DEFAULT_PRO_CONTENT = {
@@ -345,6 +347,55 @@ async function tplInternational(f, c, W, H, s) {
 const BUILDERS = {
   1: tplDark, 2: tplBreaking, 3: tplNewspaper, 4: tplCream, 5: tplBlue,
   6: tplCinema, 7: tplMinimal, 8: tplMagazine, 9: tplSports, 10: tplInternational,
+  11: tplCenterBadge, 12: tplRedShadow,
+}
+
+// ---------- Batch 1: the reference "সেন্টার" series (catalog #1–2) ----------
+// Shared centred layout: full-bleed photo, gradient rising from the bottom,
+// red badge + thin divider centred above a centred white headline, gold
+// subtitle as the second line, website centred at the very bottom.
+// The two builders differ only in background + overlay palette, like the
+// reference cards themselves. Own names/sample content; no copied titles,
+// text, logo or branding.
+function centerBadgeWidth(label, size) {
+  return Math.ceil(measureText(label, `700 ${size}px Hind Siliguri`)) + 44
+}
+
+function centerLayout(f, c, W, H, s) {
+  const pad = 48 * (W / 1080)
+  const label = badgeText(c)
+  const bSize = 28 * s
+  const bX = (W - centerBadgeWidth(label, bSize)) / 2
+  const hy = H - 400 * s
+  return { pad, label, bSize, bX, hy }
+}
+
+async function tplCenterBadge(f, c, W, H, s) {
+  const { pad, label, bSize, bX, hy } = centerLayout(f, c, W, H, s)
+  const objs = [R(f, { x: 0, y: 0, w: W, h: H, fill: '#0f172a', name: 'bg' })]
+  objs.push(...await photoObjects(f, c, { x: 0, y: 0, w: W, h: H }))
+  objs.push(gradRect(f, { x: 0, y: 0, w: W, h: H, stops: [[0, 'rgba(0,0,0,0)'], [0.45, 'rgba(0,0,0,0.10)'], [1, 'rgba(0,0,0,0.88)']], name: 'overlay' }))
+  objs.push(buildBadge(f, label, { x: bX, y: hy - 110 * s, bg: badgeBg(c, '#dc2626'), size: bSize, h: 56 * s }))
+  objs.push(R(f, { x: W / 2 - 60 * s, y: hy - 40 * s, w: 120 * s, h: 6 * s, fill: '#dc2626', name: 'divider' }))
+  objs.push(T(f, c.headline, { x: pad, y: hy, w: W - pad * 2, size: 64 * s, weight: 800, color: '#ffffff', font: c.font, lh: 1.25, align: 'center', name: 'headline' }))
+  objs.push(T(f, c.subtitle || c.body, { x: pad, y: hy + 190 * s, w: W - pad * 2, size: 30 * s, weight: 600, color: '#f5c542', font: c.font, lh: 1.35, align: 'center', name: 'subtitle' }))
+  if (c.showDate) objs.push(T(f, c.dateText, { x: pad, y: H - 140 * s, w: W - pad * 2, size: 26 * s, weight: 600, color: '#cbd5e1', font: c.font, align: 'center', name: 'dateText' }))
+  objs.push(T(f, c.siteUrl, { x: pad, y: H - 92 * s, w: W - pad * 2, size: 26 * s, weight: 700, color: '#ffffff', font: c.font, align: 'center', name: 'siteText' }))
+  return objs
+}
+
+async function tplRedShadow(f, c, W, H, s) {
+  const { pad, label, bSize, bX, hy } = centerLayout(f, c, W, H, s)
+  const objs = [R(f, { x: 0, y: 0, w: W, h: H, fill: '#170404', name: 'bg' })]
+  objs.push(...await photoObjects(f, c, { x: 0, y: 0, w: W, h: H }))
+  objs.push(gradRect(f, { x: 0, y: 0, w: W, h: H, stops: [[0, 'rgba(0,0,0,0)'], [0.45, 'rgba(90,10,10,0)'], [0.7, 'rgba(120,15,15,0.55)'], [1, 'rgba(140,18,18,0.92)']], name: 'overlay' }))
+  objs.push(buildBadge(f, label, { x: bX, y: hy - 110 * s, bg: badgeBg(c, '#dc2626'), size: bSize, h: 56 * s }))
+  objs.push(R(f, { x: W / 2 - 60 * s, y: hy - 40 * s, w: 120 * s, h: 6 * s, fill: '#dc2626', name: 'divider' }))
+  objs.push(T(f, c.headline, { x: pad, y: hy, w: W - pad * 2, size: 64 * s, weight: 800, color: '#ffffff', font: c.font, lh: 1.25, align: 'center', name: 'headline' }))
+  objs.push(T(f, c.subtitle || c.body, { x: pad, y: hy + 190 * s, w: W - pad * 2, size: 30 * s, weight: 600, color: '#f5c542', font: c.font, lh: 1.35, align: 'center', name: 'subtitle' }))
+  if (c.showDate) objs.push(T(f, c.dateText, { x: pad, y: H - 140 * s, w: W - pad * 2, size: 26 * s, weight: 600, color: '#fecaca', font: c.font, align: 'center', name: 'dateText' }))
+  objs.push(T(f, c.siteUrl, { x: pad, y: H - 92 * s, w: W - pad * 2, size: 26 * s, weight: 700, color: '#ffffff', font: c.font, align: 'center', name: 'siteText' }))
+  return objs
 }
 
 // Build a full scene for a template. Adds the watermark on top when enabled.
