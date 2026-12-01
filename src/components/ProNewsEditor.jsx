@@ -24,7 +24,7 @@ const FONTS = [
 const CATEGORIES = ['জাতীয়', 'আন্তর্জাতিক', 'রাজনীতি', 'খেলাধুলা', 'প্রযুক্তি', 'শিক্ষা', 'ব্যবসা', 'স্বাস্থ্য', 'বিনোদন']
 const JSON_PROPS = ['name', 'photoArea', 'logoArea', 'badgeSpec', 'baseScale', 'overlayStops']
 // Which field feeds the footer "siteText" object in each template.
-const SITE_TEXT_FIELD = { 1: 'siteUrl', 2: 'siteName', 3: 'source', 4: 'siteName', 5: 'siteUrl', 6: 'siteUrl', 7: 'siteName', 8: 'siteUrl', 9: 'siteUrl', 10: 'siteUrl', 11: 'siteUrl', 12: 'siteUrl' }
+const SITE_TEXT_FIELD = { 1: 'siteUrl', 2: 'siteName', 3: 'source', 4: 'siteName', 5: 'siteUrl', 6: 'siteUrl', 7: 'siteName', 8: 'siteUrl', 9: 'siteUrl', 10: 'siteUrl', 11: 'siteUrl', 12: 'siteUrl', 13: 'siteUrl', 14: 'siteUrl', 15: 'siteUrl', 16: 'siteUrl', 17: 'siteUrl', 18: 'siteUrl', 19: 'siteUrl', 20: 'siteUrl', 21: 'siteUrl', 22: 'siteUrl', 23: 'siteUrl', 24: 'siteUrl', 25: 'siteUrl', 26: 'siteUrl', 27: 'siteUrl', 28: 'siteUrl', 29: 'siteUrl', 30: 'siteUrl', 31: 'siteUrl', 32: 'siteUrl', 33: 'siteUrl', 34: 'siteName', 35: 'siteUrl', 36: 'siteUrl', 37: 'source', 38: 'siteUrl', 39: 'siteUrl', 40: 'siteUrl' }
 
 async function ensureFonts() {
   if (typeof document === 'undefined') return
