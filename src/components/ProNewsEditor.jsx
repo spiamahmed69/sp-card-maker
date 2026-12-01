@@ -24,7 +24,7 @@ const FONTS = [
 const CATEGORIES = ['জাতীয়', 'আন্তর্জাতিক', 'রাজনীতি', 'খেলাধুলা', 'প্রযুক্তি', 'শিক্ষা', 'ব্যবসা', 'স্বাস্থ্য', 'বিনোদন']
 const JSON_PROPS = ['name', 'photoArea', 'logoArea', 'badgeSpec', 'baseScale', 'overlayStops']
 // Which field feeds the footer "siteText" object in each template.
-const SITE_TEXT_FIELD = { 1: 'siteUrl', 2: 'siteName', 3: 'source', 4: 'siteName', 5: 'siteUrl', 6: 'siteUrl', 7: 'siteName', 8: 'siteUrl', 9: 'siteUrl', 10: 'siteUrl' }
+const SITE_TEXT_FIELD = { 1: 'siteUrl', 2: 'siteName', 3: 'source', 4: 'siteName', 5: 'siteUrl', 6: 'siteUrl', 7: 'siteName', 8: 'siteUrl', 9: 'siteUrl', 10: 'siteUrl', 11: 'siteUrl', 12: 'siteUrl' }
 
 async function ensureFonts() {
   if (typeof document === 'undefined') return
@@ -684,7 +684,7 @@ export default function ProNewsEditor() {
   function renderTemplates() {
     return (
       <div>
-        <h3 className="font-bold mb-2">টেমপ্লেট — ১০টি প্রো ডিজাইন</h3>
+        <h3 className="font-bold mb-2">টেমপ্লেট — {PRO_TEMPLATES.length.toLocaleString('bn-BD')}টি প্রো ডিজাইন</h3>
         <div className="grid grid-cols-2 gap-2">
           {PRO_TEMPLATES.map((t) => (
             <TemplateThumb key={t.id} tpl={t} active={t.id === tplId} onClick={() => changeTemplate(t.id)} />
