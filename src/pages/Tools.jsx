@@ -207,7 +207,7 @@ function GovtHolidays() {
     <div className="card p-5">
       <p className="text-xs text-slate-400 mb-3">২০২৬ সালের প্রধান সরকারি ছুটির নমুনা তালিকা — পূর্ণাঙ্গ তালিকার জন্য সরকারি প্রজ্ঞাপন দেখুন।</p>
       <table className="w-full text-sm">
-        <tbody>{GOVT_HOLIDAYS_2026.map((h) => <tr key={h.name} className="border-b border-slate-100"><td className="py-2 font-semibold">{h.name}</td><td className="py-2">{h.date}</td><td className="py-2 text-right text-slate-500">{h.day}</td></tr>)}</tbody>
+        <tbody>{GOVT_HOLIDAYS_2026.map((h) => <tr key={h.name} className="border-b border-slate-100"><td className="py-2 font-semibold">{h.name}{h.note ? <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-normal text-amber-700">{h.note}</span> : null}</td><td className="py-2">{h.date}</td><td className="py-2 text-right text-slate-500">{h.day}</td></tr>)}</tbody>
       </table>
     </div>
   )
