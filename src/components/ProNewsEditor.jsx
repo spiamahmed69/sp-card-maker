@@ -24,7 +24,7 @@ const FONTS = [
 const CATEGORIES = ['জাতীয়', 'আন্তর্জাতিক', 'রাজনীতি', 'খেলাধুলা', 'প্রযুক্তি', 'শিক্ষা', 'ব্যবসা', 'স্বাস্থ্য', 'বিনোদন']
 const JSON_PROPS = ['name', 'photoArea', 'logoArea', 'badgeSpec', 'baseScale', 'overlayStops']
 // Which field feeds the footer "siteText" object in each template.
-const SITE_TEXT_FIELD = { 1: 'siteUrl', 2: 'siteName', 3: 'source', 4: 'siteName', 5: 'siteUrl', 6: 'siteUrl', 7: 'siteName', 8: 'siteUrl', 9: 'siteUrl', 10: 'siteUrl', 11: 'siteUrl', 12: 'siteUrl', 13: 'siteUrl', 14: 'siteUrl', 15: 'siteUrl', 16: 'siteUrl', 17: 'siteUrl', 18: 'siteUrl', 19: 'siteUrl', 20: 'siteUrl', 21: 'siteUrl', 22: 'siteUrl', 23: 'siteUrl', 24: 'siteUrl', 25: 'siteUrl', 26: 'siteUrl', 27: 'siteUrl', 28: 'siteUrl', 29: 'siteUrl', 30: 'siteUrl', 31: 'siteUrl', 32: 'siteUrl', 33: 'siteUrl', 34: 'siteName', 35: 'siteUrl', 36: 'siteUrl', 37: 'source', 38: 'siteUrl', 39: 'siteUrl', 40: 'siteUrl' }
+const SITE_TEXT_FIELD = { 1: 'siteUrl', 2: 'siteName', 3: 'source', 4: 'siteName', 5: 'siteUrl', 6: 'siteUrl', 7: 'siteName', 8: 'siteUrl', 9: 'siteUrl', 10: 'siteUrl', 11: 'siteUrl', 12: 'siteUrl', 13: 'siteUrl', 14: 'siteUrl', 15: 'siteUrl', 16: 'siteUrl', 17: 'siteUrl', 18: 'siteUrl', 19: 'siteUrl', 20: 'siteUrl', 21: 'siteUrl', 22: 'siteUrl', 23: 'siteUrl', 24: 'siteUrl', 25: 'siteUrl', 26: 'siteUrl', 27: 'siteUrl', 28: 'siteUrl', 29: 'siteUrl', 30: 'siteUrl', 31: 'siteUrl', 32: 'siteUrl', 33: 'siteUrl', 34: 'siteName', 35: 'siteUrl', 36: 'siteUrl', 37: 'source', 38: 'siteUrl', 39: 'siteUrl', 40: 'siteUrl', 41: 'siteUrl', 42: 'siteUrl', 43: 'siteUrl', 44: 'siteUrl', 45: 'siteUrl', 46: 'siteUrl', 47: 'siteUrl', 48: 'siteUrl', 49: 'siteUrl', 50: 'siteUrl', 51: 'siteUrl', 52: 'siteUrl', 53: 'siteUrl', 54: 'siteUrl', 55: 'siteUrl', 56: 'siteUrl', 57: 'siteUrl', 58: 'siteUrl', 59: 'siteUrl', 60: 'siteUrl', 61: 'siteUrl', 62: 'siteUrl', 63: 'siteUrl', 64: 'siteUrl', 65: 'siteUrl', 66: 'siteUrl', 67: 'siteUrl', 68: 'siteUrl', 69: 'siteUrl', 70: 'siteUrl', 71: 'siteUrl', 72: 'siteUrl', 73: 'siteUrl', 74: 'siteUrl', 75: 'siteUrl', 76: 'siteUrl', 77: 'siteUrl', 78: 'siteUrl', 79: 'siteUrl', 80: 'siteUrl', 81: 'siteUrl', 82: 'siteUrl', 83: 'siteUrl', 84: 'siteUrl', 85: 'siteUrl', 86: 'siteUrl', 87: 'siteUrl', 88: 'siteUrl', 89: 'siteUrl', 90: 'siteUrl', 91: 'siteUrl', 92: 'siteUrl', 93: 'siteUrl', 94: 'siteUrl', 95: 'siteUrl', 96: 'siteUrl', 97: 'siteUrl', 98: 'siteUrl', 99: 'siteUrl', 100: 'siteUrl', 101: 'siteUrl', 102: 'siteUrl', 103: 'siteUrl', 104: 'siteUrl', 105: 'siteUrl', 106: 'siteUrl', 107: 'siteUrl', 108: 'siteUrl', 109: 'siteUrl', 110: 'siteUrl', 111: 'siteUrl', 112: 'siteUrl', 113: 'siteUrl', 114: 'siteUrl', 115: 'siteUrl', 116: 'siteUrl', 117: 'siteUrl', 118: 'siteUrl', 119: 'siteUrl', 120: 'siteUrl' }
 
 async function ensureFonts() {
   if (typeof document === 'undefined') return
@@ -105,6 +105,20 @@ export default function ProNewsEditor() {
   const [sel, setSel] = useState(null)
   const [tab, setTab] = useState('template')
   const [msg, setMsg] = useState('')
+  // Sticky preview: on small screens the card shrinks to a small preview
+  // once the user scrolls down to browse templates, so the card stays
+  // visible at the top while the template list scrolls underneath it.
+  const [compact, setCompact] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setCompact(window.scrollY > 160 && window.innerWidth < 1024)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+    }
+  }, [])
   const [busy, setBusy] = useState(false)
   const [exportOpen, setExportOpen] = useState(false)
   const [photoZoom, setPhotoZoomState] = useState(1)
@@ -1023,25 +1037,25 @@ export default function ProNewsEditor() {
       </div>
       {exportOpen && <div className="card p-4 mb-4">{renderExport()}</div>}
 
-      <div className="grid lg:grid-cols-[290px_minmax(0,1fr)_300px] gap-4 items-start">
+      <div className={`grid lg:grid-cols-[290px_minmax(0,1fr)_300px] gap-4 items-start max-lg:sticky max-lg:top-0 max-lg:z-20 ${compact ? 'max-lg:bg-white max-lg:shadow-md max-lg:pb-2' : ''}`}>
         <aside className="hidden lg:block card p-4 space-y-6">
           {renderTemplates()}
           {renderContentForm()}
           {renderAddElements()}
         </aside>
 
-        <div>
-          <div className="mx-auto w-full max-w-[560px]">
+        <div className="lg:sticky lg:top-4 self-start">
+          <div className={`mx-auto transition-all duration-300 ${compact ? 'w-[150px] max-w-[150px]' : 'w-full max-w-[560px]'}`}>
             <div className="rounded-[24px] overflow-hidden border shadow-lg bg-white relative" style={{ aspectRatio: `${format.w} / ${format.h}` }}>
               <canvas ref={canvasElRef} width={1080} height={1350} className="block w-full h-auto touch-none select-none" />
               {!ready && <div className="absolute inset-0 flex items-center justify-center bg-[#f0fdf4] font-bold text-[#0a6c2e]">প্রো এডিটর লোড হচ্ছে…</div>}
             </div>
-            <p className="text-center text-xs text-slate-500 mt-2">ক্যানভাসে যেকোনো লেখা বা ছবিতে ক্লিক করুন — টেনে সরান, কোণা ধরে ছোট-বড় করুন, ঘোরান। ছবির ফাঁকা জায়গায় ক্লিক করলে ছবি আপলোড খুলবে।</p>
-            {msg && <p className="text-sm bg-[#dcfce7] text-[#14532d] rounded-xl px-4 py-2 mt-2 text-center">{msg}</p>}
+            <p className={`text-center text-xs text-slate-500 mt-2 ${compact ? 'hidden' : ''}`}>ক্যানভাসে যেকোনো লেখা বা ছবিতে ক্লিক করুন — টেনে সরান, কোণা ধরে ছোট-বড় করুন, ঘোরান। ছবির ফাঁকা জায়গায় ক্লিক করলে ছবি আপলোড খুলবে।</p>
+            {msg && !compact && <p className="text-sm bg-[#dcfce7] text-[#14532d] rounded-xl px-4 py-2 mt-2 text-center">{msg}</p>}
           </div>
         </div>
 
-        <aside className="hidden lg:block space-y-4">
+        <aside className="hidden lg:block space-y-4 lg:sticky lg:top-4 self-start">
           <div className="card p-4">{renderProps()}</div>
           <div className="card p-4">{renderLayers()}</div>
         </aside>
