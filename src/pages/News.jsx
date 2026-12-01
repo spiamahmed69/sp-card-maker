@@ -152,6 +152,7 @@ export function NewsHome() {
       <p className="text-slate-600 mt-2 mb-6">শিরোনাম লিখে সুন্দর নিউজ কার্ড বানান — টেমপ্লেট বেছে নিন, ছবি যোগ করুন, ডাউনলোড করুন।</p>
       <NewsMaker />
       <div className="flex gap-3 mt-8 flex-wrap">
+        <Link to="/news-card/editor" className="btn-green rounded-full px-6 py-2.5 font-bold">প্রো এডিটর খুলুন</Link>
         <Link to="/news-card/templates" className="btn-green rounded-full px-6 py-2.5 font-bold">সব টেমপ্লেট দেখুন</Link>
         <Link to="/news-card/pricing" className="bg-white border-2 border-[#0a6c2e] text-[#0a6c2e] rounded-full px-6 py-2.5 font-bold">প্যাকেজ ও দাম</Link>
       </div>
@@ -165,17 +166,26 @@ export function NewsTemplates() {
     <div>
       <Seo title={seo.title} description={seo.description} path="/news-card/templates" />
       <PageHero title="নিউজ কার্ড টেমপ্লেট" sub="১০টি নিজস্ব ডিজাইনের নিউজ কার্ড টেমপ্লেট — পছন্দেরটা বেছে কার্ড বানান।" />
-      <div className="max-w-6xl mx-auto px-4 py-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {NEWS_TEMPLATES.map((t) => (
-          <div key={t.id} className="card overflow-hidden">
-            <div className="h-40 flex items-center justify-center text-white font-bold text-xl p-4 text-center" style={{ background: `linear-gradient(135deg, ${t.accent}, #0f172a)` }}>{t.name}</div>
-            <div className="p-4">
-              <h3 className="font-bold">{t.name}</h3>
-              <p className="text-sm text-slate-500 mt-1">{t.desc}</p>
-              <Link to="/news-card" className="inline-block mt-3 btn-green rounded-full px-4 py-1.5 text-sm font-bold">কার্ড বানান →</Link>
+      <div className="max-w-6xl mx-auto px-4 py-6">
+        <div className="card p-4 mb-6 flex flex-wrap items-center gap-3 justify-between">
+          <p className="text-sm text-slate-600"><b className="text-slate-800">প্রো এডিটর</b> — ১০টি প্রো টেমপ্লেট, ছবির ফিল্টার ও ক্রপ, লেয়ার, ৩ সাইজে PNG/JPG ডাউনলোড।</p>
+          <Link to="/news-card/editor" className="btn-green rounded-full px-5 py-2 font-bold text-sm">প্রো এডিটর খুলুন →</Link>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {NEWS_TEMPLATES.map((t) => (
+            <div key={t.id} className="card overflow-hidden">
+              <div className="h-40 flex items-center justify-center text-white font-bold text-xl p-4 text-center" style={{ background: `linear-gradient(135deg, ${t.accent}, #0f172a)` }}>{t.name}</div>
+              <div className="p-4">
+                <h3 className="font-bold">{t.name}</h3>
+                <p className="text-sm text-slate-500 mt-1">{t.desc}</p>
+                <div className="flex gap-2 mt-3 flex-wrap">
+                  <Link to="/news-card" className="inline-block btn-green rounded-full px-4 py-1.5 text-sm font-bold">কার্ড বানান →</Link>
+                  <Link to="/news-card/editor" className="inline-block bg-white border-2 border-[#0a6c2e] text-[#0a6c2e] rounded-full px-4 py-1.5 text-sm font-bold">প্রো এডিটরে খুলুন</Link>
+                </div>
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   )

@@ -5,6 +5,7 @@
   <url><loc>https://sp-card-maker.vercel.app/all-frames</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sp-card-maker.vercel.app/all_text_frames</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sp-card-maker.vercel.app/news-card</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://sp-card-maker.vercel.app/news-card/editor</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sp-card-maker.vercel.app/news-card/templates</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sp-card-maker.vercel.app/news-card/pricing</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://sp-card-maker.vercel.app/news-card/automation</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>

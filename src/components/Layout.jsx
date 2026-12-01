@@ -82,6 +82,7 @@ export default function Layout() {
             <h3 className="font-bold mb-3">নিউজ কার্ড</h3>
             <ul className="space-y-2 text-sm text-green-100/80">
               <li><Link to="/news-card">নিউজ কার্ড মেকার</Link></li>
+              <li><Link to="/news-card/editor">প্রো নিউজ এডিটর</Link></li>
               <li><Link to="/news-card/automation">নিউজ অটোমেশন</Link></li>
               <li><Link to="/news-portal">নিউজ পোর্টাল</Link></li>
               <li><Link to="/news-card/templates">নিউজ কার্ড টেমপ্লেট</Link></li>

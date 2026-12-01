@@ -3,6 +3,7 @@ import Layout from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
 import { AllFrames, PopularFrames, TextFrames, FramePage, TextFramePage } from './pages/Frames.jsx'
 import { NewsHome, NewsTemplates, NewsPricing, NewsAutomation, NewsPortal, DailyCard } from './pages/News.jsx'
+import NewsEditorPage from './pages/NewsEditor.jsx'
 import Resources from './pages/Resources.jsx'
 import { Creators, Campaigns } from './pages/Community.jsx'
 import { ToolsIndex, ToolPage } from './pages/Tools.jsx'
@@ -22,6 +23,7 @@ export default function AppRoutes() {
         <Route path="/frame/:id/:slug" element={<FramePage />} />
         <Route path="/text-frame/:id/:slug" element={<TextFramePage />} />
         <Route path="/news-card" element={<NewsHome />} />
+        <Route path="/news-card/editor" element={<NewsEditorPage />} />
         <Route path="/news-card/templates" element={<NewsTemplates />} />
         <Route path="/news-card/pricing" element={<NewsPricing />} />
         <Route path="/news-card/automation" element={<NewsAutomation />} />
