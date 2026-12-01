@@ -107,6 +107,7 @@ export default function ProNewsEditor() {
   const [msg, setMsg] = useState('')
   const [busy, setBusy] = useState(false)
   const [exportOpen, setExportOpen] = useState(false)
+  const [photoZoom, setPhotoZoomState] = useState(1)
 
   const tpl = PRO_TEMPLATES.find((t) => t.id === tplId) || PRO_TEMPLATES[0]
   const format = FORMATS.find((f) => f.id === formatId) || FORMATS[0]
@@ -115,12 +116,16 @@ export default function ProNewsEditor() {
 
   // ---------- canvas plumbing ----------
 
+  // Responsive display: Fabric's setDimensions() sizes the
+  // .canvas-container wrapper to 1080px too. Resizing only the two canvas
+  // elements leaves that wrapper at full size, so the outer
+  // overflow-hidden box clips the card and anything low on it (headline,
+  // footer) is never seen. cssOnly resizes lower + upper + wrapper
+  // together; the backstore stays at full export size.
   function styleCanvas() {
     const cv = canvasRef.current
     if (!cv) return
-    ;[cv.lowerCanvasEl, cv.upperCanvasEl].forEach((el) => {
-      if (el) { el.style.width = '100%'; el.style.height = 'auto' }
-    })
+    cv.setDimensions({ width: '100%', height: 'auto' }, { cssOnly: true })
   }
 
   function syncLayers() {
@@ -138,7 +143,11 @@ export default function ProNewsEditor() {
     const cv = canvasRef.current
     if (!cv || suppressRef.current) return
     try {
-      const json = JSON.stringify(cv.toJSON(JSON_PROPS))
+      // Fabric v6: canvas.toJSON() takes NO arguments — extra props are
+      // silently dropped. toObject(JSON_PROPS) is what keeps name,
+      // photoArea, baseScale, badgeSpec and overlayStops, so after an
+      // undo the headline/photo/badge can still be found by name.
+      const json = JSON.stringify(cv.toObject(JSON_PROPS))
       const h = historyRef.current
       if (h.past[h.past.length - 1] === json) return
       h.past.push(json)
@@ -192,6 +201,9 @@ export default function ProNewsEditor() {
         zoom: o.baseScale ? +(o.scaleX / o.baseScale).toFixed(2) : 1,
         ...cropPercents(o),
       })
+      // Keep the always-visible photo zoom slider in sync when the photo
+      // is scaled by dragging its corners on the canvas.
+      if (o.name === 'photo') setPhotoZoomState(o.baseScale ? +(o.scaleX / o.baseScale).toFixed(2) : 1)
     }
     if (o.type === 'rect' && typeof o.fill === 'string') snap.fill = o.fill
     if (o.name === 'overlay' && o.overlayStops) snap.overlayStops = o.overlayStops
@@ -333,7 +345,8 @@ export default function ProNewsEditor() {
     else { spec.bg = spec.baseBg || spec.bg }
     const idx = cv.getObjects().indexOf(g)
     cv.remove(g)
-    cv.insertAt(buildBadge(f, label, spec), Math.max(0, idx))
+    // Fabric v6: insertAt(index, ...objects) — object first was the v5 order.
+    cv.insertAt(Math.max(0, idx), buildBadge(f, label, spec))
     cv.renderAll()
   }
 
@@ -409,8 +422,10 @@ export default function ProNewsEditor() {
     const oldIdx = old ? cv.getObjects().indexOf(old) : 1
     cv.getObjects().filter((o) => o.name === 'photo' || o.name === 'photo-placeholder' || o.name === 'photo-label').forEach((o) => cv.remove(o))
     const objs = await photoObjects(f, contentRef.current, area)
-    objs.forEach((o, i) => cv.insertAt(o, Math.min(oldIdx + i, cv.getObjects().length)))
+    // Fabric v6: insertAt(index, ...objects) — object first was the v5 order.
+    objs.forEach((o, i) => cv.insertAt(Math.min(oldIdx + i, cv.getObjects().length), o))
     cv.renderAll(); syncLayers(); pushHistory()
+    setPhotoZoomState(1)
     setMsg('ছবি যোগ হয়েছে — টেনে সরান, জুম করুন, ফিল্টার বদলান।')
   }
 
@@ -424,7 +439,8 @@ export default function ProNewsEditor() {
     const oldIdx = old ? cv.getObjects().indexOf(old) : 2
     if (old) cv.remove(old)
     const objs = await logoObjects(f, contentRef.current, area)
-    objs.forEach((o, i) => cv.insertAt(o, Math.min(oldIdx + i, cv.getObjects().length)))
+    // Fabric v6: insertAt(index, ...objects) — object first was the v5 order.
+    objs.forEach((o, i) => cv.insertAt(Math.min(oldIdx + i, cv.getObjects().length), o))
     cv.renderAll(); syncLayers(); pushHistory()
     setMsg('লোগো যোগ হয়েছে।')
   }
@@ -500,6 +516,21 @@ export default function ProNewsEditor() {
     cv.renderAll(); snapshotSel(); scheduleHistory()
   }
 
+  // Photo zoom from the content form — always visible while a photo exists,
+  // so it does not depend on first selecting the photo on the canvas.
+  function setPhotoZoom(v) {
+    const cv = canvasRef.current
+    const o = cv?.getObjects().find((x) => x.name === 'photo')
+    setPhotoZoomState(v)
+    if (!cv || !o) return
+    const base = o.baseScale || o.scaleX
+    o.set({ scaleX: base * v, scaleY: base * v })
+    o.setCoords()
+    cv.renderAll()
+    if (cv.getActiveObject() === o) snapshotSel()
+    scheduleHistory()
+  }
+
   function resetImageFilters() {
     const cv = canvasRef.current
     const o = cv?.getActiveObject()
@@ -536,10 +567,11 @@ export default function ProNewsEditor() {
     const cv = canvasRef.current
     const o = layerObj(entry)
     if (!cv || !o) return
-    if (action === 'up') cv.bringForward(o)
-    if (action === 'down') cv.sendBackwards(o)
-    if (action === 'front') cv.bringToFront(o)
-    if (action === 'back') cv.sendToBack(o)
+    // Fabric v6 renamed the v5 layer methods (bringForward etc. do not exist).
+    if (action === 'up') cv.bringObjectForward(o)
+    if (action === 'down') cv.sendObjectBackwards(o)
+    if (action === 'front') cv.bringObjectToFront(o)
+    if (action === 'back') cv.sendObjectToBack(o)
     if (action === 'delete') { cv.remove(o); cv.discardActiveObject() }
     if (action === 'visible') o.set('visible', o.visible === false ? true : false)
     if (action === 'lock') {
@@ -585,7 +617,8 @@ export default function ProNewsEditor() {
       const g = new f.Gradient({ type: 'linear', coords: { x1: 0, y1: 0, x2: 0, y2: fmt.h }, colorStops: [{ offset: 0, color: 'rgba(0,0,0,0)' }, { offset: 1, color: 'rgba(0,0,0,0.9)' }] })
       obj = new f.Rect({ left: 0, top: 0, width: fmt.w, height: fmt.h, fill: g, opacity: 0.55, name: 'overlay' })
       obj.set('overlayStops', [[0, 'rgba(0,0,0,0)'], [1, 'rgba(0,0,0,0.9)']])
-      cv.insertAt(obj, 2)
+      // Fabric v6: insertAt(index, ...objects) — object first was the v5 order.
+      cv.insertAt(2, obj)
       cv.renderAll(); snapshotSel(); syncLayers(); pushHistory()
       setMsg('গ্রেডিয়েন্ট ওভারলে যোগ হয়েছে — সিলেক্ট করে রং ও তীব্রতা বদলান।')
       return
@@ -749,6 +782,12 @@ export default function ProNewsEditor() {
           {content.photoUrl && <button type="button" onClick={removePhoto} className="chip">ছবি সরান</button>}
           {content.logoUrl && <button type="button" onClick={removeLogo} className="chip">লোগো সরান</button>}
         </div>
+        {content.photoUrl && (
+          <div>
+            <Slider label="ছবির জুম" min={0.5} max={2.5} step={0.05} value={photoZoom} onChange={setPhotoZoom} format={(v) => `${Math.round(v * 100)}%`} />
+            <p className="text-xs text-slate-500 mt-1">ছবিতে ক্লিক করে সিলেক্ট করলেও জুম, ফিল্টার ও ক্রপ বদলাতে পারবেন।</p>
+          </div>
+        )}
       </div>
     )
   }
