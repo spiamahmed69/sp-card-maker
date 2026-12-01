@@ -17,7 +17,7 @@ export const CATEGORIES = [
   { id: 'other', label: 'বিবিধ' },
 ]
 
-// 10 own photo-frame designs. Each design is drawn with SVG/CSS in the
+// 20 own photo-frame designs (10 photo frames + 10 text frames). Each design is drawn with SVG/CSS in the
 // preview and with canvas in the editor — no copied images.
 export const FRAMES = [
   { id: 1, slug: 'eid-mubarak-frame', title: 'ঈদ মোবারক ফ্রেম', category: 'festival', pattern: 'arch', bg1: '#0a6c2e', bg2: '#166534', accent: '#f5c542', accent2: '#fff7d6', ink: '#ffffff', photo: 'circle', headline: 'ঈদ মোবারক', sub: 'ঈদুল ফিতরের শুভেচ্ছা', isText: false },
@@ -30,9 +30,19 @@ export const FRAMES = [
   { id: 8, slug: 'ramadan-mubarak-frame', title: 'রমজান মোবারক ফ্রেম', category: 'islamic', pattern: 'arch', bg1: '#1b4332', bg2: '#2d6a4f', accent: '#fbbf24', accent2: '#fef9c3', ink: '#ffffff', photo: 'circle', headline: 'রমজান মোবারক', sub: 'পবিত্র মাহে রমজানের শুভেচ্ছা', isText: true },
   { id: 9, slug: 'victory-day-frame', title: 'বিজয় দিবস ফ্রেম', category: 'political', pattern: 'geometric', bg1: '#b91c1c', bg2: '#166534', accent: '#ffffff', accent2: '#fee2e2', ink: '#ffffff', photo: 'circle', headline: 'বিজয় দিবস', sub: 'মহান বিজয় দিবসের শুভেচ্ছা', isText: false },
   { id: 10, slug: 'newborn-wish-frame', title: 'নবজাতকের শুভেচ্ছা ফ্রেম', category: 'birthday', pattern: 'confetti', bg1: '#0369a1', bg2: '#0ea5e9', accent: '#fde68a', accent2: '#e0f2fe', ink: '#ffffff', photo: 'circle', headline: 'নবজাতকের শুভেচ্ছা', sub: 'নতুন অতিথিকে স্বাগতম', isText: true },
+  { id: 11, slug: 'pohela-boishakh-frame', title: 'পহেলা বৈশাখ ফ্রেম', category: 'festival', pattern: 'floral', bg1: '#dc2626', bg2: '#991b1b', accent: '#ffffff', accent2: '#fee2e2', ink: '#ffffff', photo: 'circle', headline: 'শুভ নববর্ষ', sub: 'পহেলা বৈশাখের শুভেচ্ছা', isText: false },
+  { id: 12, slug: 'shuvo-bibaho-frame', title: 'শুভ বিবাহ ফ্রেম', category: 'other', pattern: 'arch', bg1: '#9d174d', bg2: '#be185d', accent: '#fbcfe8', accent2: '#fdf2f8', ink: '#ffffff', photo: 'circle', headline: 'শুভ বিবাহ', sub: 'নবদম্পতিকে শুভেচ্ছা', isText: false },
+  { id: 13, slug: 'independence-day-frame', title: 'স্বাধীনতা দিবস ফ্রেম', category: 'political', pattern: 'geometric', bg1: '#166534', bg2: '#14532d', accent: '#ffffff', accent2: '#dcfce7', ink: '#ffffff', photo: 'circle', headline: 'স্বাধীনতা দিবস', sub: 'মহান স্বাধীনতা দিবসের শুভেচ্ছা', isText: false },
+  { id: 14, slug: 'eid-ul-adha-frame', title: 'ঈদুল আজহা ফ্রেম', category: 'festival', pattern: 'confetti', bg1: '#0e7490', bg2: '#155e75', accent: '#fde68a', accent2: '#ecfeff', ink: '#ffffff', photo: 'circle', headline: 'ঈদুল আজহা মোবারক', sub: 'ত্যাগের ঈদের শুভেচ্ছা', isText: false },
+  { id: 15, slug: 'teachers-day-frame', title: 'শিক্ষক দিবস ফ্রেম', category: 'other', pattern: 'ribbon', bg1: '#6d28d9', bg2: '#7c3aed', accent: '#fde68a', accent2: '#ede9fe', ink: '#ffffff', photo: 'circle', headline: 'শিক্ষক দিবস', sub: 'শিক্ষকের প্রতি শ্রদ্ধা ও ভালোবাসা', isText: false },
+  { id: 16, slug: 'councilor-candidate-frame', title: 'কাউন্সিলর পদপ্রার্থী ফ্রেম', category: 'election', pattern: 'ribbon', bg1: '#1e3a5f', bg2: '#1e40af', accent: '#f5c542', accent2: '#dbeafe', ink: '#ffffff', photo: 'rect', headline: 'কাউন্সিলর পদপ্রার্থী', sub: 'আপনার ভোট, আপনার ভবিষ্যৎ', isText: true },
+  { id: 17, slug: 'teacher-reception-frame', title: 'শিক্ষক সংবর্ধনা ফ্রেম', category: 'other', pattern: 'geometric', bg1: '#065f46', bg2: '#047857', accent: '#fde68a', accent2: '#ecfdf5', ink: '#ffffff', photo: 'rect', headline: 'শিক্ষক সংবর্ধনা', sub: 'শিক্ষকের প্রতি কৃতজ্ঞতা', isText: true },
+  { id: 18, slug: 'bibaho-shuvechha-frame', title: 'বিবাহ শুভেচ্ছা ফ্রেম', category: 'other', pattern: 'floral', bg1: '#9d174d', bg2: '#831843', accent: '#fbcfe8', accent2: '#fdf2f8', ink: '#ffffff', photo: 'rect', headline: 'বিবাহ শুভেচ্ছা', sub: 'নবদম্পতির সুখী জীবনের শুভকামনা', isText: true },
+  { id: 19, slug: 'mahfil-chief-guest-frame', title: 'ওয়াজ মাহফিল প্রধান অতিথি ফ্রেম', category: 'islamic', pattern: 'arch', bg1: '#134e4a', bg2: '#0f766e', accent: '#fbbf24', accent2: '#fef3c7', ink: '#ffffff', photo: 'rect', headline: 'প্রধান অতিথি', sub: 'ওয়াজ মাহফিলের প্রধান অতিথি', isText: true },
+  { id: 20, slug: 'upazila-chairman-candidate-frame', title: 'উপজেলা চেয়ারম্যান পদপ্রার্থী ফ্রেম', category: 'election', pattern: 'ribbon', bg1: '#052e16', bg2: '#14532d', accent: '#f5c542', accent2: '#dcfce7', ink: '#ffffff', photo: 'rect', headline: 'উপজেলা চেয়ারম্যান পদপ্রার্থী', sub: 'উন্নয়নের অঙ্গীকার', isText: true },
 ]
 
-export const TEXT_FRAME_IDS = [3, 5, 7, 8, 10]
+export const TEXT_FRAME_IDS = [3, 5, 7, 8, 10, 16, 17, 18, 19, 20]
 
 export const NEWS_TEMPLATES = [
   { id: 1, slug: 'standard-news', name: 'স্ট্যান্ডার্ড নিউজ', style: 'standard', accent: '#0a6c2e', bg: '#ffffff', desc: 'সাধারণ সংবাদের জন্য পরিষ্কার ও পেশাদার ডিজাইন।' },
@@ -79,12 +89,21 @@ export const CREATORS = [
   { rank: 6, name: 'ফারহানা রহমান', frames: 11, points: 540, sample: true },
   { rank: 7, name: 'মেহেদী হাসান', frames: 9, points: 430, sample: true },
   { rank: 8, name: 'সুমাইয়া খাতুন', frames: 8, points: 390, sample: true },
+  { rank: 9, name: 'জাকির হোসেন', frames: 7, points: 320, sample: true },
+  { rank: 10, name: 'আয়েশা সিদ্দিকা', frames: 6, points: 280, sample: true },
 ]
 
 export const CAMPAIGNS = [
   { id: 1, q: 'আপনার প্রিয় ফ্রেম ক্যাটাগরি কোনটি?', options: [{ t: 'ঈদ মোবারক', v: 42 }, { t: 'জন্মদিন', v: 28 }, { t: 'নির্বাচন', v: 18 }, { t: 'ইসলামিক', v: 12 }], sample: true },
   { id: 2, q: 'নিউজ কার্ডে কোন সাইজ বেশি দরকার?', options: [{ t: '১০৮০×১৩৫০', v: 55 }, { t: '১০৮০×১০৮০', v: 33 }, { t: '১০৮০×১৯২০', v: 12 }], sample: true },
   { id: 3, q: 'পরের টিউটোরিয়াল কোন বিষয়ে চান?', options: [{ t: 'টেক্সট ফ্রেম', v: 38 }, { t: 'নিউজ কার্ড', v: 35 }, { t: 'ভিডিও কার্ড', v: 27 }], sample: true },
+  { id: 4, q: 'ফ্রেমে কোন রঙ বেশি পছন্দ করেন?', options: [{ t: 'সবুজ', v: 48 }, { t: 'লাল', v: 22 }, { t: 'নীল', v: 18 }, { t: 'সোনালি', v: 12 }], sample: true },
+  { id: 5, q: 'নিউজ কার্ডে লোগো কোথায় থাকা উচিত?', options: [{ t: 'উপরে ডানে', v: 52 }, { t: 'নিচে', v: 30 }, { t: 'উপরে বামে', v: 18 }], sample: true },
+  { id: 6, q: 'কোন উৎসবের ফ্রেম বেশি দরকার?', options: [{ t: 'ঈদ', v: 61 }, { t: 'পূজা', v: 15 }, { t: 'নববর্ষ', v: 14 }, { t: 'বিজয় দিবস', v: 10 }], sample: true },
+  { id: 7, q: 'অ্যাপে কোন ফিচার আগে চান?', options: [{ t: 'অফলাইন ফ্রেম', v: 44 }, { t: 'ভিডিও কার্ড', v: 33 }, { t: 'স্টিকার', v: 23 }], sample: true },
+  { id: 8, q: 'ফ্রেম ডাউনলোডের জন্য কোন ফরম্যাট ভালো?', options: [{ t: 'PNG', v: 58 }, { t: 'JPG', v: 27 }, { t: 'PDF', v: 15 }], sample: true },
+  { id: 9, q: 'নিউজ কার্ডে কোন ফন্ট বেশি পড়তে সুবিধা?', options: [{ t: 'হিন্দ শিলিগুড়ি', v: 47 }, { t: 'নিকোশ', v: 29 }, { t: 'সোলাইমানলিপি', v: 24 }], sample: true },
+  { id: 10, q: 'পরের ক্যাম্পেইন কোন বিষয়ে চান?', options: [{ t: 'ক্রিকেট', v: 41 }, { t: 'শিক্ষা', v: 35 }, { t: 'স্বাস্থ্য', v: 24 }], sample: true },
 ]
 
 export const DIVISIONS = [
@@ -123,6 +142,13 @@ export const TUTORIALS = [
   { id: 1, title: 'ফটো ফ্রেম কীভাবে বানাবেন', desc: 'ছবি আপলোড থেকে ডাউনলোড পর্যন্ত পুরো ধাপ দেখুন।', minutes: '৫ মিনিট' },
   { id: 2, title: 'টেক্সট ফ্রেমে নাম-পদবি কীভাবে বসাবেন', desc: 'নিজের নাম ও পদবি লিখে টেক্সট ফ্রেম তৈরি করুন।', minutes: '৪ মিনিট' },
   { id: 3, title: 'নিউজ কার্ড কীভাবে ডিজাইন করবেন', desc: 'শিরোনাম, ছবি আর লোগো দিয়ে নিউজ কার্ড বানান।', minutes: '৬ মিনিট' },
+  { id: 4, title: 'ফ্রেমে নিজের লোগো কীভাবে যোগ করবেন', desc: 'নিজের সংগঠন বা পেজের লোগো ফ্রেমে বসান।', minutes: '৫ মিনিট' },
+  { id: 5, title: 'নিউজ লিংক দিয়ে অটো কার্ড কীভাবে বানাবেন', desc: 'খবরের লিংক দিলেই শিরোনাম ও ছবি নিজে থেকে বসবে।', minutes: '৭ মিনিট' },
+  { id: 6, title: 'ডেইলি কার্ড কীভাবে তৈরি করবেন', desc: 'প্রতিদিনের তারিখ ও নামাজের সময়সহ ডেইলি কার্ড বানান।', minutes: '৪ মিনিট' },
+  { id: 7, title: 'ফ্রেম জমা দিয়ে ক্রিয়েটর কীভাবে হবেন', desc: 'নিজের ডিজাইন জমা দিয়ে ক্রিয়েটর র‍্যাংকিংয়ে উঠুন।', minutes: '৬ মিনিট' },
+  { id: 8, title: 'টেক্সট ফ্রেমের রঙ ও ফন্ট কীভাবে বদলাবেন', desc: 'টেক্সট ফ্রেমের রঙ, ফন্ট ও লেআউট নিজের মতো সাজান।', minutes: '৫ মিনিট' },
+  { id: 9, title: 'মোবাইল দিয়ে ফ্রেম বানানোর সহজ উপায়', desc: 'ফোন থেকেই ছবি আপলোড করে ফ্রেম বানিয়ে ডাউনলোড করুন।', minutes: '৫ মিনিট' },
+  { id: 10, title: 'নিউজ কার্ড ফেসবুকে শেয়ার করার নিয়ম', desc: 'বানানো নিউজ কার্ড ফেসবুক পেজে শেয়ার করার ধাপগুলো দেখুন।', minutes: '৩ মিনিট' },
 ]
 
 export const TOOLS = [
@@ -146,6 +172,9 @@ export const GOVT_HOLIDAYS_2026 = [
   { date: '১ মে', day: 'শুক্রবার', name: 'মে দিবস' },
   { date: '১৬ ডিসেম্বর', day: 'বুধবার', name: 'বিজয় দিবস' },
   { date: '২৫ ডিসেম্বর', day: 'শুক্রবার', name: 'বড়দিন' },
+  { date: '২০ মার্চ', day: 'শুক্রবার', name: 'ঈদুল ফিতর', note: 'আনুমানিক' },
+  { date: '২৭ মে', day: 'বুধবার', name: 'ঈদুল আজহা', note: 'আনুমানিক' },
+  { date: '২০ অক্টোবর', day: 'মঙ্গলবার', name: 'দুর্গাপূজা (বিজয়া দশমী)', note: 'আনুমানিক' },
 ]
 
 export const PORTAL_THEMES = [
