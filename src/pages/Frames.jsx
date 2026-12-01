@@ -37,7 +37,7 @@ export function AllFrames() {
         {f.filtered.map((fr) => <FrameCard key={fr.id} frame={fr} />)}
       </div>
       {f.filtered.length === 0 && <p className="text-center text-slate-500 pb-10">এই ক্যাটাগরিতে কোনো ফ্রেম পাওয়া যায়নি।</p>}
-      <p className="text-center text-sm text-slate-500 pb-8">এই সংস্করণে ১০টি নিজস্ব ডিজাইনের ফ্রেম আছে — নতুন ফ্রেম নিয়মিত যোগ হবে।</p>
+      <p className="text-center text-sm text-slate-500 pb-8">এই সংস্করণে ২০টি নিজস্ব ডিজাইনের ফ্রেম আছে — নতুন ফ্রেম নিয়মিত যোগ হবে।</p>
     </div>
   )
 }
