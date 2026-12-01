@@ -9,7 +9,6 @@ import { ToolsIndex, ToolPage } from './pages/Tools.jsx'
 import { NamazTime, Tour, AppPage, MusicLicense } from './pages/Info.jsx'
 import { Login, Register } from './pages/Auth.jsx'
 import { Guidelines, Terms, Privacy, NotFound } from './pages/Static.jsx'
-import { FRAMES, TEXT_FRAME_IDS } from './data/site.js'
 
 // Route tree shared by the browser entry and the prerender entry.
 export default function AppRoutes() {
@@ -20,13 +19,8 @@ export default function AppRoutes() {
         <Route path="/popular-frames" element={<PopularFrames />} />
         <Route path="/all-frames" element={<AllFrames />} />
         <Route path="/all_text_frames" element={<TextFrames />} />
-        {FRAMES.map((f) => (
-          <Route key={f.id} path={`/frame/${f.id}/${f.slug}`} element={<FramePage />} />
-        ))}
-        {TEXT_FRAME_IDS.map((id) => {
-          const f = FRAMES.find((x) => x.id === id)
-          return <Route key={id} path={`/text-frame/${f.id}/${f.slug}`} element={<TextFramePage />} />
-        })}
+        <Route path="/frame/:id/:slug" element={<FramePage />} />
+        <Route path="/text-frame/:id/:slug" element={<TextFramePage />} />
         <Route path="/news-card" element={<NewsHome />} />
         <Route path="/news-card/templates" element={<NewsTemplates />} />
         <Route path="/news-card/pricing" element={<NewsPricing />} />
