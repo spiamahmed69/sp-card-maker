@@ -51,13 +51,22 @@ function imgElToDataURL(imgEl) {
   } catch { return null }
 }
 
+// Thumbnail snapshots are cached per template id, so each thumb is built
+// once and then shown as a plain image — the page never holds 120 live
+// Fabric canvases at once (that hung low-end phones on the editor page).
+const thumbCache = new Map()
+
 // Small live thumbnail of a template, rendered with the real builder.
 function TemplateThumb({ tpl, active, onClick }) {
   const ref = useRef(null)
+  const boxRef = useRef(null)
+  const [img, setImg] = useState(() => thumbCache.get(tpl.id) || null)
   useEffect(() => {
+    if (thumbCache.has(tpl.id)) { setImg(thumbCache.get(tpl.id)); return }
     let dead = false
     let cnv = null
-    ;(async () => {
+    let observer = null
+    const render = async () => {
       const f = await import('fabric')
       if (dead || !ref.current) return
       await ensureFonts()
@@ -68,12 +77,34 @@ function TemplateThumb({ tpl, active, onClick }) {
       if (dead) return
       objs.forEach((o) => cnv.add(o))
       cnv.renderAll()
-    })()
-    return () => { dead = true; try { cnv?.dispose() } catch { /* noop */ } }
+      // Snapshot to a plain image and free the Fabric canvas — the thumb
+      // stays visible as an <img> while the canvas is gone.
+      try {
+        const url = cnv.toDataURL('image/png')
+        thumbCache.set(tpl.id, url)
+        if (!dead) setImg(url)
+      } catch { /* keep the live canvas if the snapshot fails */ }
+      if (!dead) { try { cnv.dispose() } catch { /* noop */ } cnv = null }
+    }
+    if (typeof IntersectionObserver === 'undefined' || !boxRef.current) {
+      render()
+    } else {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          observer.disconnect()
+          observer = null
+          render()
+        }
+      }, { rootMargin: '300px' })
+      observer.observe(boxRef.current)
+    }
+    return () => { dead = true; observer?.disconnect(); try { cnv?.dispose() } catch { /* noop */ } }
   }, [tpl.id])
   return (
-    <button type="button" onClick={onClick} className={`text-left rounded-2xl overflow-hidden border-2 transition ${active ? 'border-[#0a6c2e] shadow-lg' : 'border-slate-200 hover:border-[#0a6c2e]/50'}`}>
-      <canvas ref={ref} width={216} height={270} className="block w-full h-auto bg-slate-100" />
+    <button type="button" ref={boxRef} onClick={onClick} className={`text-left rounded-2xl overflow-hidden border-2 transition ${active ? 'border-[#0a6c2e] shadow-lg' : 'border-slate-200 hover:border-[#0a6c2e]/50'}`}>
+      {img
+        ? <img src={img} alt={tpl.name} className="block w-full h-auto bg-slate-100" />
+        : <canvas ref={ref} width={216} height={270} className="block w-full h-auto bg-slate-100" />}
       <span className="block px-2 py-1.5 text-xs font-bold leading-tight">{tpl.name}</span>
     </button>
   )
